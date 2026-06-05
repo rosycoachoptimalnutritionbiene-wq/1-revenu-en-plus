@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santé pour Tous | Transformation 360°</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #333; line-height: 1.6; }
+        
+        .page { display: none; min-height: 100vh; padding: 2rem 1rem; }
+        .page.active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* PAGE 1 - OPTIN */
+        .page-1 { background: linear-gradient(135deg, #1a472a 0%, #2d6a4f 100%); color: white; }
+        .container { max-width: 550px; margin: 2.5rem auto; }
+        
+        .hero-title { font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+        .hero-subtitle { font-size: 18px; opacity: 0.95; margin-bottom: 2rem; font-weight: 500; }
+        
+        .pain-points { background: rgba(255,255,255,0.12); padding: 2rem; border-radius: 12px; margin: 2rem 0; backdrop-filter: blur(10px); }
+        .pain-point { display: flex; gap: 1rem; margin-bottom: 1.2rem; }
+        .pain-icon { font-size: 24px; flex-shrink: 0; }
+        .pain-text { font-size: 14px; }
+        .pain-text strong { color: #5eead4; }
+        
+        .bonus-banner { background: rgba(94,234,212,0.2); border: 2px solid rgba(94,234,212,0.6); padding: 1.5rem; border-radius: 10px; margin: 2rem 0; }
+        .bonus-title { font-size: 12px; text-transform: uppercase; opacity: 0.8; letter-spacing: 0.5px; }
+        .bonus-text { font-size: 15px; font-weight: 600; margin-top: 0.5rem; }
+        
+        .form-group { margin-bottom: 1rem; }
+        .form-group input { width: 100%; padding: 0.9rem; border: none; border-radius: 8px; font-size: 14px; }
+        .form-group input::placeholder { color: #999; }
+        
+        .btn { width: 100%; padding: 1.1rem; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+        .btn-primary { background: #5eead4; color: #1a472a; }
+        .btn-primary:hover { background: #7df3f0; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(94,234,212,0.3); }
+        
+        .promise-box { background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 10px; margin: 2rem 0; border-left: 4px solid #5eead4; }
+        .promise-text { font-size: 15px; }
+        
+        /* PAGE 2 - PRÉSENTATION PACK */
+        .page-2 { background: #f0fdf9; }
+        .page-2 .container { margin-top: 1rem; }
+        
+        .header { background: linear-gradient(135deg, #1a472a 0%, #2d6a4f 100%); color: white; padding: 3rem 2rem; border-radius: 12px; margin-bottom: 2.5rem; }
+        .header h1 { font-size: 32px; margin-bottom: 0.5rem; font-weight: 800; }
+        .header p { font-size: 16px; opacity: 0.95; }
+        
+        .section { background: white; padding: 2rem; margin-bottom: 2rem; border-radius: 12px; border-left: 4px solid #1a472a; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .section h2 { color: #1a472a; font-size: 22px; margin-bottom: 1.5rem; font-weight: 700; }
+        
+        .list-item { display: flex; gap: 1rem; margin-bottom: 1rem; }
+        .list-icon { font-size: 22px; flex-shrink: 0; }
+        .list-text { font-size: 15px; }
+        
+        .pack-grid { display: grid; gap: 1.5rem; margin: 2rem 0; }
+        .pack-card { background: linear-gradient(135deg, #f0fdf9 0%, #fff 100%); border: 2px solid #d1f0e8; border-radius: 12px; padding: 2rem; }
+        .pack-card.featured { border: 2px solid #16a34a; box-shadow: 0 8px 24px rgba(22,163,74,0.15); }
+        
+        .pack-icon { font-size: 32px; margin-bottom: 1rem; }
+        .pack-title { font-size: 19px; font-weight: 700; color: #1a472a; margin-bottom: 0.5rem; }
+        .pack-price { font-size: 18px; font-weight: 800; color: #16a34a; margin-bottom: 1rem; }
+        .pack-description { font-size: 14px; color: #666; margin-bottom: 1.2rem; }
+        .pack-features { list-style: none; font-size: 13px; }
+        .pack-features li { padding: 0.4rem 0; display: flex; gap: 0.6rem; }
+        .pack-features li:before { content: "✓"; color: #16a34a; font-weight: 800; }
+        
+        .total-box { background: linear-gradient(135deg, #d1fae5 0%, #c6f6d5 100%); padding: 2rem; border-radius: 12px; text-align: center; margin: 2rem 0; border-left: 4px solid #16a34a; }
+        .total-label { font-size: 13px; color: #166534; text-transform: uppercase; }
+        .total-amount { font-size: 42px; font-weight: 800; color: #166534; margin: 0.5rem 0; }
+        .total-note { font-size: 13px; color: #166534; margin-top: 0.5rem; }
+        
+        .why-box { background: #fff3e0; padding: 1.5rem; border-radius: 10px; border-left: 4px solid #f39c12; margin: 2rem 0; }
+        .why-title { font-weight: 700; color: #e65100; margin-bottom: 1rem; }
+        .why-reason { margin-bottom: 0.8rem; font-size: 14px; }
+        
+        .pro-note { background: #e8f5e9; padding: 1.5rem; border-radius: 10px; margin: 2rem 0; font-size: 14px; color: #1b5e20; }
+        .pro-note strong { color: #166534; }
+        
+        .testimonial { background: #fff3e0; padding: 1.5rem; border-radius: 10px; border-left: 4px solid #f39c12; margin-bottom: 1.5rem; font-size: 14px; }
+        .testimonial-author { color: #e65100; font-weight: 600; margin-top: 0.5rem; }
+        
+        /* PAGE 3 - PAIEMENT */
+        .page-3 { background: #f0fdf9; }
+        .page-3 .container { margin-top: 1rem; }
+        
+        .payment-header { background: linear-gradient(135deg, #1a472a 0%, #2d6a4f 100%); color: white; padding: 2.5rem 2rem; border-radius: 12px; text-align: center; margin-bottom: 2rem; }
+        .payment-header h1 { font-size: 28px; margin-bottom: 0.5rem; }
+        
+        .package-summary { background: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border: 2px solid #16a34a; }
+        .package-title { font-size: 18px; font-weight: 700; color: #1a472a; margin-bottom: 1.5rem; }
+        .package-item { display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid #e0e0e0; font-size: 14px; }
+        .package-item:last-child { border-bottom: none; }
+        .package-item strong { color: #166534; }
+        
+        .payment-options { background: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; }
+        .payment-options h3 { color: #1a472a; margin-bottom: 1rem; font-size: 16px; font-weight: 700; }
+        .option { padding: 1.5rem; border: 2px solid #e0e0e0; border-radius: 8px; margin-bottom: 1rem; cursor: pointer; transition: all 0.3s; }
+        .option:hover { border-color: #1a472a; background: #f0fdf9; }
+        .option input { margin-right: 1rem; }
+        .option-title { font-weight: 700; color: #1a472a; }
+        .option-desc { font-size: 13px; color: #666; margin-top: 0.3rem; }
+        
+        .form-section { background: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; }
+        .form-section h3 { color: #1a472a; margin-bottom: 1.5rem; font-size: 16px; font-weight: 700; }
+        .input-group { margin-bottom: 1rem; }
+        .input-group input, .input-group textarea { width: 100%; padding: 0.8rem; border: 1px solid #d1f0e8; border-radius: 8px; font-size: 14px; font-family: inherit; }
+        .input-group textarea { resize: vertical; }
+        
+        .security-info { text-align: center; padding: 1.5rem; font-size: 13px; color: #666; }
+        .security-info p { margin: 0.4rem 0; }
+        
+        .nav-buttons { text-align: center; gap: 1rem; display: flex; justify-content: center; margin-top: 2rem; }
+        .btn-nav { padding: 0.8rem 1.5rem; background: #d1f0e8; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; }
+        .btn-nav:hover { background: #a7e8d8; }
+        
+        @media (max-width: 600px) {
+            .hero-title { font-size: 24px; }
+            .header h1 { font-size: 26px; }
+            .pack-grid { grid-template-columns: 1fr; }
+            .total-amount { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE 1: OPTIN -->
+    <div class="page page-1 active" id="page1">
+        <div class="container">
+            <h1 class="hero-title">🌿 Santé pour Tous</h1>
+            <p class="hero-subtitle">Transformation 360° en 30 jours</p>
+            
+            <div class="pain-points">
+                <div class="pain-point">
+                    <div class="pain-icon">😔</div>
+                    <div class="pain-text"><strong>Vous vous sentez seul(e)</strong> dans votre démarche santé</div>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">🔄</div>
+                    <div class="pain-text"><strong>Les résultats sont fragmentés</strong> — nutrition, sport, bien-être séparés</div>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">❌</div>
+                    <div class="pain-text"><strong>Pas de suivi structuré</strong> après la première séance</div>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">😞</div>
+                    <div class="pain-text"><strong>Vous abandonnez</strong> sans accompagnement continu</div>
+                </div>
+            </div>
+
+            <div class="bonus-banner">
+                <div class="bonus-title">📖 Bonus à l'inscription</div>
+                <div class="bonus-text">Guide gratuit: « 10 habitudes santé qui changent votre vie en 30 jours »</div>
+            </div>
+
+            <div class="promise-box">
+                <div class="promise-text">✨ <strong>Transformation globale et durable.</strong> Nutrition, prestation spécialisée ET accompagnement structuré — tout ce qu'il faut pour réussir.</div>
+            </div>
+
+            <form onsubmit="goToPage2(event)">
+                <div class="form-group">
+                    <input type="text" id="clientFirstName" placeholder="Votre prénom" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="clientEmail" placeholder="Votre email" required>
+                </div>
+                <button type="submit" class="btn btn-primary">✨ Découvrir mon Pack Santé 360°</button>
+            </form>
+
+            <p style="font-size: 12px; margin-top: 1.5rem; opacity: 0.8; text-align: center;">Pas de spam. Données sécurisées. Vous pouvez vous désabonner à tout moment.</p>
+        </div>
+    </div>
+
+    <!-- PAGE 2: PRÉSENTATION PACK -->
+    <div class="page page-2" id="page2">
+        <div class="container" style="max-width: 1000px;">
+            <div class="header">
+                <h1>🌿 Votre Pack Santé 360°</h1>
+                <p>Transformation globale avec suivi structuré</p>
+            </div>
+
+            <!-- SECTION: POURQUOI CE PACK -->
+            <div class="section">
+                <h2>✨ Pourquoi ce Pack fonctionne</h2>
+                <div class="list-item">
+                    <div class="list-icon">🎯</div>
+                    <div class="list-text"><strong>Approche globale</strong> — Nutrition + Prestation + Accompagnement = Résultats</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon">👥</div>
+                    <div class="list-text"><strong>Communauté</strong> — Vous ne serez jamais seul(e)</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon">🔄</div>
+                    <div class="list-text"><strong>Suivi structuré</strong> — Pas d'abandon, vraies transformations</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon">💪</div>
+                    <div class="list-text"><strong>Résultats mesurables</strong> — En 30 jours, vous verrez la différence</div>
+                </div>
+            </div>
+
+            <!-- SECTION: LES 3 PILIERS -->
+            <div class="section">
+                <h2>📦 Les 3 piliers du Pack</h2>
+                
+                <div class="pack-grid">
+                    <div class="pack-card">
+                        <div class="pack-icon">🥗</div>
+                        <div class="pack-title">Nutrition & Santé</div>
+                        <div class="pack-price">160€</div>
+                        <div class="pack-description">Programme 30-60 jours personnalisé pour transformer votre alimentation</div>
+                        <ul class="pack-features">
+                            <li>Bilan nutritionnel complet</li>
+                            <li>Plan alimentaire adapté</li>
+                            <li>Fiches recettes & conseils</li>
+                            <li>Suivi des progrès</li>
+                        </ul>
+                    </div>
+
+                    <div class="pack-card featured">
+                        <div class="pack-icon">✨</div>
+                        <div class="pack-title">Votre Prestation Pro</div>
+                        <div class="pack-price">100€</div>
+                        <div class="pack-description">Soin/service spécialisé choisi par notre partenaire</div>
+                        <ul class="pack-features">
+                            <li>Massage complet</li>
+                            <li>Soin beauté/peau</li>
+                            <li>Séance coaching</li>
+                            <li>Coaching sportif</li>
+                            <li>Ou autre expertise du pro</li>
+                        </ul>
+                    </div>
+
+                    <div class="pack-card">
+                        <div class="pack-icon">🤝</div>
+                        <div class="pack-title">Accompagnement Structuré</div>
+                        <div class="pack-price">100€</div>
+                        <div class="pack-description">Suivi personnalisé + Communauté + Récurrence</div>
+                        <ul class="pack-features">
+                            <li>Coaching personnalisé</li>
+                            <li>Accès groupe support</li>
+                            <li>Suivi post-séance</li>
+                            <li>Guidance & motivation</li>
+                            <li>Récurrence garantie</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: TOTAL -->
+            <div class="total-box">
+                <div class="total-label">Investissement total pour 30 jours de transformation</div>
+                <div class="total-amount">360€</div>
+                <div class="total-note">Réglement possible en 1x, 2x ou 3x sans frais</div>
+            </div>
+
+            <!-- SECTION: POURQUOI ÇA MARCHE -->
+            <div class="why-box">
+                <div class="why-title">✅ Pourquoi ça marche mieux</div>
+                <div class="why-reason">💪 <strong>Globalement :</strong> Vous transformez nutrition ET physique ET mental</div>
+                <div class="why-reason">🤝 <strong>Communauté :</strong> Support pairs + Pro = Motivation quotidienne</div>
+                <div class="why-reason">🔄 <strong>Récurrence :</strong> Suivi structuré = fidélité + résultats durables</div>
+            </div>
+
+            <!-- SECTION: NOTE PRO -->
+            <div class="pro-note">
+                📌 <strong>Chaque pack est personnalisé.</strong> La prestation spécialisée change selon le professionnel partenaire (massage, esthétique, coaching, etc.). Vous aurez le service qu'il faut pour VOS besoins.
+            </div>
+
+            <!-- SECTION: TÉMOIGNAGES -->
+            <div class="section">
+                <h2>⭐ Résultats réels</h2>
+                <div class="testimonial">
+                    « J'ai enfin trouvé quelqu'un qui m'accompagne vraiment. 30 jours après, je me sens transformée. »
+                    <div class="testimonial-author">— Marie, client Guadeloupe</div>
+                </div>
+                <div class="testimonial">
+                    « C'est la première fois qu'un programme me tient vraiment à l'accompagnement après. »
+                    <div class="testimonial-author">— Jean, transformation physique</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 2rem 0;">
+                <button class="btn btn-primary" onclick="goToPage3()" style="max-width: 500px;">💳 Finaliser ma commande</button>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-nav" onclick="goToPage1()">← Retour</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: PAIEMENT -->
+    <div class="page page-3" id="page3">
+        <div class="container">
+            <div class="payment-header">
+                <h1>💳 Finalisez votre Pack 360°</h1>
+                <p>Transformation garantie en 30 jours</p>
+            </div>
+
+            <div class="package-summary">
+                <div class="package-title">📦 Récapitulatif de votre Pack</div>
+                <div class="package-item">
+                    <span>🥗 Nutrition & Santé (160€)</span>
+                    <strong>160€</strong>
+                </div>
+                <div class="package-item">
+                    <span>✨ Prestation Pro (100€)</span>
+                    <strong>100€</strong>
+                </div>
+                <div class="package-item">
+                    <span>🤝 Accompagnement 30j (100€)</span>
+                    <strong>100€</strong>
+                </div>
+                <div class="package-item" style="border-top: 2px solid #16a34a; margin-top: 1rem; padding-top: 1rem;">
+                    <span style="font-weight: 700; font-size: 16px;">TOTAL</span>
+                    <strong style="font-size: 20px; color: #166534;">360€</strong>
+                </div>
+            </div>
+
+            <div class="payment-options">
+                <h3>💰 Choisir votre mode de paiement</h3>
+                <label class="option">
+                    <input type="radio" name="payment" value="1x" checked>
+                    <div class="option-title">Paiement unique</div>
+                    <div class="option-desc">360€ en une seule fois</div>
+                </label>
+                <label class="option">
+                    <input type="radio" name="payment" value="2x">
+                    <div class="option-title">Paiement en 2 fois</div>
+                    <div class="option-desc">180€ × 2 (sans intérêt)</div>
+                </label>
+                <label class="option">
+                    <input type="radio" name="payment" value="3x">
+                    <div class="option-title">Paiement en 3 fois</div>
+                    <div class="option-desc">120€ × 3 (sans intérêt)</div>
+                </label>
+            </div>
+
+            <div class="form-section">
+                <h3>📋 Vos informations</h3>
+                
+                <div class="input-group">
+                    <input type="text" id="buyerName" placeholder="Votre nom complet" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="buyerEmail" placeholder="Votre email" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="buyerPhone" placeholder="Téléphone (WhatsApp)" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="notes" placeholder="Notes spéciales (allergies, objectifs spécifiques, etc.)" rows="3"></textarea>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="completePurchase()" style="width: 100%; margin: 2rem 0; padding: 1.3rem; font-size: 17px;">✅ Valider ma commande 360€</button>
+
+            <div class="security-info">
+                <p>🔒 Paiement sécurisé (Stripe/Qonto)</p>
+                <p>✔️ Garantie satisfaction 30 jours</p>
+                <p>💬 Support inclus tout au long du programme</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-nav" onclick="goToPage2()">← Retour</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToPage1() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page1').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goToPage2(event) {
+            if (event) event.preventDefault();
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page2').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goToPage3() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page3').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function completePurchase() {
+            const buyerName = document.getElementById('buyerName').value;
+            const buyerEmail = document.getElementById('buyerEmail').value;
+            const buyerPhone = document.getElementById('buyerPhone').value;
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+
+            if (!buyerName || !buyerEmail || !buyerPhone) {
+                alert('⚠️ Veuillez remplir tous les champs requis');
+                return;
+            }
+
+            // Sauvegarder localement
+            const order = {
+                id: Date.now(),
+                name: buyerName,
+                email: buyerEmail,
+                phone: buyerPhone,
+                paymentOption: payment,
+                amount: 360,
+                pack: '360° Santé pour Tous',
+                date: new Date().toLocaleString('fr-FR'),
+                status: 'pending'
+            };
+
+            let orders = JSON.parse(localStorage.getItem('orders_tunnel2') || '[]');
+            orders.push(order);
+            localStorage.setItem('orders_tunnel2', JSON.stringify(orders));
+
+            alert(`✅ Commande reçue!\n\nPack: 360° Santé pour Tous\nMontant: 360€\nMode: ${payment === '1x' ? '1x' : payment === '2x' ? '2x 180€' : '3x 120€'}\n\nConfirmation envoyée sur: ${buyerEmail}\n\nMerci!`);
+
+            goToPage1();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 Revenu en + | Sortez de la Solitude Entrepreneuriale</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #333; line-height: 1.6; }
+        
+        .page { display: none; min-height: 100vh; padding: 2rem 1rem; }
+        .page.active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* PAGE 1 - OPTIN */
+        .page-1 { background: linear-gradient(135deg, #6f3fa4 0%, #8b5fbf 100%); color: white; }
+        .container { max-width: 550px; margin: 2.5rem auto; }
+        
+        .hero-title { font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+        .hero-subtitle { font-size: 18px; opacity: 0.95; margin-bottom: 2rem; font-weight: 500; }
+        
+        .pain-points { background: rgba(255,255,255,0.12); padding: 2rem; border-radius: 12px; margin: 2rem 0; backdrop-filter: blur(10px); }
+        .pain-point { display: flex; gap: 1rem; margin-bottom: 1.2rem; }
+        .pain-icon { font-size: 24px; flex-shrink: 0; }
+        .pain-text { font-size: 14px; }
+        .pain-text strong { color: #ffd700; }
+        
+        .bonus-banner { background: rgba(255,215,0,0.2); border: 2px solid rgba(255,215,0,0.6); padding: 1.5rem; border-radius: 10px; margin: 2rem 0; }
+        .bonus-title { font-size: 12px; text-transform: uppercase; opacity: 0.8; letter-spacing: 0.5px; }
+        .bonus-text { font-size: 15px; font-weight: 600; margin-top: 0.5rem; }
+        
+        .form-group { margin-bottom: 1rem; }
+        .form-group input { width: 100%; padding: 0.9rem; border: none; border-radius: 8px; font-size: 14px; }
+        .form-group input::placeholder { color: #999; }
+        
+        .btn { width: 100%; padding: 1.1rem; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+        .btn-primary { background: #ffd700; color: #333; }
+        .btn-primary:hover { background: #ffed4e; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(255,215,0,0.3); }
+        
+        .promise-box { background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 10px; margin: 2rem 0; border-left: 4px solid #ffd700; }
+        .promise-text { font-size: 15px; }
+        
+        /* PAGE 2 - PRÉSENTATION OPPORTUNITÉ */
+        .page-2 { background: #f5f1fa; }
+        .page-2 .container { margin-top: 1rem; }
+        
+        .header { background: linear-gradient(135deg, #6f3fa4 0%, #8b5fbf 100%); color: white; padding: 3rem 2rem; border-radius: 12px; margin-bottom: 2.5rem; }
+        .header h1 { font-size: 32px; margin-bottom: 0.5rem; font-weight: 800; }
+        .header p { font-size: 16px; opacity: 0.95; }
+        
+        .section { background: white; padding: 2rem; margin-bottom: 2rem; border-radius: 12px; border-left: 4px solid #6f3fa4; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .section h2 { color: #6f3fa4; font-size: 22px; margin-bottom: 1.5rem; font-weight: 700; }
+        
+        .list-item { display: flex; gap: 1rem; margin-bottom: 1rem; }
+        .list-icon { font-size: 22px; flex-shrink: 0; }
+        .list-text { font-size: 15px; }
+        
+        .options-grid { display: grid; gap: 1.5rem; margin: 2rem 0; }
+        .option-card { background: linear-gradient(135deg, #f5f1fa 0%, #fff 100%); border: 2px solid #e0d5f0; border-radius: 12px; padding: 2rem; cursor: pointer; transition: all 0.3s; }
+        .option-card:hover { border-color: #6f3fa4; box-shadow: 0 8px 24px rgba(111,63,164,0.15); transform: translateY(-4px); }
+        
+        .option-badge { background: #6f3fa4; color: white; display: inline-block; padding: 0.4rem 1rem; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 1rem; }
+        .option-badge.free { background: #16a34a; }
+        
+        .option-title { font-size: 19px; font-weight: 700; color: #6f3fa4; margin-bottom: 1rem; }
+        .option-desc { font-size: 14px; color: #666; margin-bottom: 1.2rem; line-height: 1.5; }
+        .option-features { list-style: none; font-size: 14px; }
+        .option-features li { padding: 0.5rem 0; display: flex; gap: 0.7rem; }
+        .option-features li:before { content: "✓"; color: #16a34a; font-weight: 800; flex-shrink: 0; }
+        
+        .price-tag { font-size: 24px; font-weight: 800; color: #6f3fa4; margin-top: 1.5rem; }
+        
+        .cta-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+        .btn-option { padding: 1rem; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.3s; font-size: 15px; }
+        .btn-option-a { background: #6f3fa4; color: white; }
+        .btn-option-a:hover { background: #5a2e8a; transform: translateY(-2px); }
+        .btn-option-b { background: #ffd700; color: #333; }
+        .btn-option-b:hover { background: #ffed4e; transform: translateY(-2px); }
+        
+        .proof-box { background: #fff3e0; padding: 1.5rem; border-radius: 10px; border-left: 4px solid #f39c12; margin: 2rem 0; }
+        .proof-title { font-weight: 700; color: #e65100; margin-bottom: 0.5rem; }
+        .proof-text { font-size: 14px; color: #666; }
+        
+        /* PAGE 3 - CANDIDATURE */
+        .page-3 { background: #f5f1fa; }
+        .page-3 .container { margin-top: 1rem; }
+        
+        .payment-header { background: linear-gradient(135deg, #6f3fa4 0%, #8b5fbf 100%); color: white; padding: 2.5rem 2rem; border-radius: 12px; text-align: center; margin-bottom: 2rem; }
+        .payment-header h1 { font-size: 28px; margin-bottom: 0.5rem; }
+        
+        .offer-box { background: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border: 2px solid #ffd700; }
+        .offer-title { font-size: 18px; font-weight: 700; color: #6f3fa4; margin-bottom: 1rem; }
+        .offer-features { list-style: none; font-size: 14px; }
+        .offer-features li { padding: 0.5rem 0; display: flex; gap: 0.7rem; }
+        .offer-features li:before { content: "✓"; color: #16a34a; font-weight: 800; }
+        
+        .price-display { background: linear-gradient(135deg, #f0e6ff 0%, #e6d9f0 100%); padding: 2rem; border-radius: 12px; text-align: center; margin: 2rem 0; border-left: 4px solid #6f3fa4; }
+        .price-label { font-size: 13px; color: #666; text-transform: uppercase; }
+        .price-amount { font-size: 42px; font-weight: 800; color: #6f3fa4; margin: 0.5rem 0; }
+        
+        .form-section { background: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; }
+        .form-section h3 { color: #6f3fa4; margin-bottom: 1.5rem; font-size: 16px; font-weight: 700; }
+        .input-group { margin-bottom: 1rem; }
+        .input-group input, .input-group textarea { width: 100%; padding: 0.8rem; border: 1px solid #e0d5f0; border-radius: 8px; font-size: 14px; font-family: inherit; }
+        .input-group textarea { resize: vertical; }
+        
+        .security-info { text-align: center; padding: 1.5rem; font-size: 13px; color: #666; }
+        .security-info p { margin: 0.4rem 0; }
+        
+        .nav-buttons { text-align: center; gap: 1rem; display: flex; justify-content: center; margin-top: 2rem; }
+        .btn-nav { padding: 0.8rem 1.5rem; background: #e0d5f0; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; }
+        .btn-nav:hover { background: #d5c7e8; }
+        
+        @media (max-width: 600px) {
+            .hero-title { font-size: 24px; }
+            .cta-buttons { grid-template-columns: 1fr; }
+            .header h1 { font-size: 26px; }
+            .price-amount { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE 1: OPTIN -->
+    <div class="page page-1 active" id="page1">
+        <div class="container">
+            <h1 class="hero-title">🌟 Sortez de la solitude entrepreneuriale</h1>
+            <p class="hero-subtitle">Générez +1 000€/mois en rejoignant une communauté de partenaires fiables</p>
+            
+            <div class="pain-points">
+                <div class="pain-point">
+                    <div class="pain-icon">😔</div>
+                    <div class="pain-text"><strong>Vous êtes seul(e)</strong> avec votre activité</div>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">📉</div>
+                    <div class="pain-text"><strong>Vos revenus varient</strong> d'un mois à l'autre</div>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">🔗</div>
+                    <div class="pain-text"><strong>Vos partenaires ne sont pas fiables</strong></div>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">🚫</div>
+                    <div class="pain-text"><strong>Pas de support</strong> ni de réseau professionnel</div>
+                </div>
+            </div>
+
+            <div class="bonus-banner">
+                <div class="bonus-title">📖 Bonus à l'inscription</div>
+                <div class="bonus-text">Guide gratuit: « Les 5 revenus possibles pour les pros du bien-être »</div>
+            </div>
+
+            <div class="promise-box">
+                <div class="promise-text">✨ <strong>Nous vous sortons de l'isolement.</strong> Rejoignez une communauté structurée de professionnels fiables, avec revenus stables et suivi personnalisé.</div>
+            </div>
+
+            <form onsubmit="goToPage2(event)">
+                <div class="form-group">
+                    <input type="text" id="firstName" placeholder="Votre prénom" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Votre email" required>
+                </div>
+                <button type="submit" class="btn btn-primary">✨ Accéder à l'opportunité 1 Revenu en +</button>
+            </form>
+
+            <p style="font-size: 12px; margin-top: 1.5rem; opacity: 0.8; text-align: center;">Pas de spam. Données sécurisées. Vous pouvez vous désabonner à tout moment.</p>
+        </div>
+    </div>
+
+    <!-- PAGE 2: PRÉSENTATION OPPORTUNITÉ -->
+    <div class="page page-2" id="page2">
+        <div class="container" style="max-width: 900px;">
+            <div class="header">
+                <h1>🔥 L'opportunité 1 Revenu en +</h1>
+                <p>Sortir de l'isolement + Revenus stables + Communauté fiable</p>
+            </div>
+
+            <!-- SECTION: LES VRAIS PROBLÈMES -->
+            <div class="section">
+                <h2>❌ Ce que vous vivez</h2>
+                <div class="list-item">
+                    <div class="list-icon">😞</div>
+                    <div class="list-text"><strong>Solitude entrepreneuriale</strong> — Seul(e) avec vos décisions</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon">📊</div>
+                    <div class="list-text"><strong>Revenus imprévisibles</strong> — Dépendant des rendez-vous</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon">🤝</div>
+                    <div class="list-text"><strong>Partenaires non fiables</strong> — Promesses non tenues</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon">🔇</div>
+                    <div class="list-text"><strong>Pas d'accompagnement</strong> — Pas de support, pas de formation</div>
+                </div>
+            </div>
+
+            <!-- SECTION: LA SOLUTION -->
+            <div class="section">
+                <h2>✨ Ce que nous proposons</h2>
+                <div class="list-item">
+                    <div class="list-icon">🌟</div>
+                    <div class="list-text"><strong>Communauté structurée</strong> — Des partenaires VÉRIFIÉS et fiables</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon">💰</div>
+                    <div class="list-text"><strong>Revenus prévisibles</strong> — 72-90€ par pack + récurrence</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon">📚</div>
+                    <div class="list-text"><strong>Formation complète</strong> — Leadership 21j + système clé en main</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon">🤲</div>
+                    <div class="list-text"><strong>Accompagnement personnel</strong> — Coach dédié + groupe support</div>
+                </div>
+            </div>
+
+            <!-- SECTION: DEUX OPTIONS -->
+            <div class="section">
+                <h2>👉 Deux chemins pour rejoindre</h2>
+                
+                <div class="options-grid">
+                    <!-- OPTION A -->
+                    <div class="option-card">
+                        <div class="option-badge free">🎁 GRATUIT</div>
+                        <div class="option-title">Option A: Avec projet</div>
+                        <div class="option-desc">Vous avez déjà une idée d'offre à intégrer dans votre activité</div>
+                        <ul class="option-features">
+                            <li>Appel diagnostic OFFERT (30 min)</li>
+                            <li>Accès Pack 360° complet</li>
+                            <li>Accompagnement 30 jours</li>
+                            <li>Rejoindre la communauté</li>
+                            <li>Support WhatsApp</li>
+                        </ul>
+                        <div class="price-tag">0€</div>
+                    </div>
+
+                    <!-- OPTION B -->
+                    <div class="option-card">
+                        <div class="option-badge">🚀 STRATÉGIE PERSONNALISÉE</div>
+                        <div class="option-title">Option B: Sans projet</div>
+                        <div class="option-desc">Vous commencez zéro, nous créons votre offre ensemble</div>
+                        <ul class="option-features">
+                            <li>Création offre personnalisée</li>
+                            <li>Analyse stratégie + plan 30j</li>
+                            <li>Accès Pack 360° + formation</li>
+                            <li>Accompagnement 60 jours</li>
+                            <li>Support prioritaire</li>
+                        </ul>
+                        <div class="price-tag">125€</div>
+                    </div>
+                </div>
+
+                <div class="cta-buttons">
+                    <button class="btn-option btn-option-a" onclick="goToPage3('with-project')">Option A: GRATUIT</button>
+                    <button class="btn-option btn-option-b" onclick="goToPage3('without-project')">Option B: 125€</button>
+                </div>
+            </div>
+
+            <!-- SECTION: PREUVE -->
+            <div class="proof-box">
+                <div class="proof-title">✅ Clients déjà dans le système</div>
+                <div class="proof-text">« Après 30 jours, j'avais 3 clients avec le pack 360°. Ça change tout. » — Sophie, esthéticienne, Guadeloupe</div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-nav" onclick="goToPage1()">← Retour</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: CANDIDATURE -->
+    <div class="page page-3" id="page3">
+        <div class="container">
+            <div class="payment-header">
+                <h1>📝 Finalisez votre candidature</h1>
+                <p>Rejoignez le réseau 1 Revenu en +</p>
+            </div>
+
+            <div class="offer-box" id="offerBox">
+                <div class="offer-title">Vous avez choisi : Option A - Avec projet</div>
+                <ul class="offer-features">
+                    <li>Appel diagnostic OFFERT (30 min)</li>
+                    <li>Accès Pack 360° complet</li>
+                    <li>Accompagnement 30 jours</li>
+                    <li>Rejoindre la communauté fiable</li>
+                </ul>
+            </div>
+
+            <div class="price-display" id="priceDisplay">
+                <div class="price-label">Montant de votre investissement</div>
+                <div class="price-amount">0€</div>
+            </div>
+
+            <div class="form-section">
+                <h3>📋 Vos informations</h3>
+                
+                <div class="input-group">
+                    <input type="text" id="fullName" placeholder="Votre nom complet" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="candidateEmail" placeholder="Votre email" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="whatsapp" placeholder="Téléphone WhatsApp" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="city" placeholder="Votre ville" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="profession" placeholder="Votre profession/métier" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="motivation" placeholder="Pourquoi souhaitez-vous rejoindre? (2-3 lignes)" rows="3" required></textarea>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="submitCandidacy()" style="width: 100%; margin: 2rem 0;">✅ Soumettre ma candidature</button>
+
+            <div class="security-info">
+                <p>🔒 Vos données sont sécurisées et confidentielles</p>
+                <p>✔️ Nous vous contacterons dans les 24 heures</p>
+                <p>💬 Support personnalisé inclus</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-nav" onclick="goToPage2()">← Retour</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedOption = 'with-project';
+
+        function goToPage1() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page1').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goToPage2(event) {
+            if (event) event.preventDefault();
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page2').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goToPage3(option) {
+            selectedOption = option;
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page3').classList.add('active');
+
+            const offerBox = document.getElementById('offerBox');
+            const priceDisplay = document.getElementById('priceDisplay');
+
+            if (option === 'with-project') {
+                offerBox.innerHTML = `
+                    <div class="offer-title">Vous avez choisi : Option A - Avec projet</div>
+                    <ul class="offer-features">
+                        <li>Appel diagnostic OFFERT (30 min)</li>
+                        <li>Accès Pack 360° complet</li>
+                        <li>Accompagnement 30 jours</li>
+                        <li>Rejoindre la communauté fiable</li>
+                    </ul>
+                `;
+                priceDisplay.innerHTML = `
+                    <div class="price-label">Montant de votre investissement</div>
+                    <div class="price-amount">0€</div>
+                `;
+            } else {
+                offerBox.innerHTML = `
+                    <div class="offer-title">Vous avez choisi : Option B - Sans projet</div>
+                    <ul class="offer-features">
+                        <li>Création offre personnalisée</li>
+                        <li>Analyse stratégie + plan lancement 30j</li>
+                        <li>Accès Pack 360° + formation leadership</li>
+                        <li>Accompagnement 60 jours</li>
+                        <li>Support prioritaire WhatsApp</li>
+                    </ul>
+                `;
+                priceDisplay.innerHTML = `
+                    <div class="price-label">Montant de votre investissement</div>
+                    <div class="price-amount">125€</div>
+                `;
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        function submitCandidacy() {
+            const fullName = document.getElementById('fullName').value;
+            const candidateEmail = document.getElementById('candidateEmail').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+            const city = document.getElementById('city').value;
+            const profession = document.getElementById('profession').value;
+            const motivation = document.getElementById('motivation').value;
+
+            // Valider
+            if (!fullName || !candidateEmail || !whatsapp || !city || !profession || !motivation) {
+                alert('⚠️ Veuillez remplir tous les champs');
+                return;
+            }
+
+            // Sauvegarder localement
+            const candidature = {
+                id: Date.now(),
+                fullName,
+                email: candidateEmail,
+                whatsapp,
+                city,
+                profession,
+                motivation,
+                option: selectedOption,
+                date: new Date().toLocaleString('fr-FR'),
+                status: 'pending'
+            };
+
+            let candidatures = JSON.parse(localStorage.getItem('candidatures_tunnel1') || '[]');
+            candidatures.push(candidature);
+            localStorage.setItem('candidatures_tunnel1', JSON.stringify(candidatures));
+
+            // Confirmation
+            alert(`✅ Candidature reçue!\n\nNom: ${fullName}\nOption: ${selectedOption === 'with-project' ? 'Gratuit (0€)' : 'Stratégie (125€)'}\n\nNous vous contacterons sur WhatsApp: ${whatsapp}\n\nMerci!`);
+
+            // Reset
+            goToPage1();
+        }
+    </script>
+</body>
+</html>
